@@ -104,6 +104,10 @@ CREATE TABLE `chat_messages` (
   FOREIGN KEY (`receiver_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
+INSERT INTO users (name, email, password, role, phone, house_number, is_active)
+VALUES
+  ('Admin User', 'admin@gated.local', '$2y$12$f8pz6FktdDkkOlspnH9mwOBAOTwfCkY4sSO67Rrz2ht3Z8W.WJ6gu', 'admin', '0123456789', NULL, 1),
+  ('Guard User', 'guard@gated.local', '$2y$12$/3zsj/a.sbOkxN2OQK9JP.TlsdadY8GpsJjysZzht58pqLHxdwRXy', 'guard', '0123456789', NULL, 1);
 -- ============================================================
 -- After importing, run: http://localhost/gated_community/setup_defaults.php
 -- Default credentials after setup:
